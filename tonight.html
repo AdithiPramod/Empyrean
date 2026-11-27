@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tonight | EMPYREAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="siteHeader">
+  <div class="scroll-progress"><span id="progressBar"></span></div>
+  <div class="header-top">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#145da0"/><stop offset="1" stop-color="#071b3b"/></linearGradient></defs>
+        <circle cx="32" cy="32" r="27" fill="url(#mg)"/>
+        <circle cx="32" cy="32" r="27" fill="none" stroke="#7dc4ff" stroke-width="1.2" opacity=".45"/>
+        <ellipse cx="32" cy="32" rx="30" ry="11" fill="none" stroke="#7dc4ff" stroke-width="1.6" opacity=".65" transform="rotate(-26 32 32)"/>
+        <path d="M32 13 L34.4 27.2 L46 32 L34.4 36.8 L32 51 L29.6 36.8 L18 32 L29.6 27.2 Z" fill="#fff"/>
+        <circle cx="32" cy="32" r="2.1" fill="#bd9c54"/><circle cx="55.5" cy="20.5" r="2.4" fill="#bd9c54"/>
+      </svg>
+      <span class="brand-text"><span class="brand-name">EMPYREAN</span><span class="brand-tag">The Universe Holds More</span></span>
+    </a>
+    <div class="header-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false"><span class="tt-icon">☾</span><span class="tt-label">DARK</span></button>
+      <div class="logo-pill"><img src="SSA.jpeg" alt="SSA"><span class="pill-div"></span><img src="CUL.png" alt="CHRIST University"></div>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navbar">☰ MENU</button>
+    </div>
+  </div>
+  <nav id="navbar">
+    <a href="index.html">HOME</a><a href="sky.html">SKY MAP</a><a href="ar.html">AR SKY</a>
+    <a href="tonight.html" class="active">TONIGHT</a><a href="planets.html">PLANETS</a><a href="guide.html">GUIDE</a>
+    <a href="events.html">EVENTS</a><a href="quiz.html">QUIZ</a><a href="collection.html">COLLECTION</a><a href="contact.html">CONTACT</a>
+  </nav>
+</header>
+
+<div class="page-head">
+  <div class="section-label">Your Sky Calendar</div>
+  <h1>Tonight's Moon &amp; Sky</h1>
+  <p>The moon runs its cycle every 29.5 days. See exactly where it stands tonight, then check which stars clear your horizon.</p>
+</div>
+
+<section>
+  <div class="moon-wrap">
+    <div class="moon-stage">
+      <svg id="moonSvg" viewBox="0 0 200 200" role="img" aria-label="Current moon phase">
+        <defs>
+          <radialGradient id="moonFill" cx="38%" cy="32%" r="78%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="62%" stop-color="#e6ecf5"/>
+            <stop offset="100%" stop-color="#b9c6d8"/>
+          </radialGradient>
+          <radialGradient id="moonDark" cx="40%" cy="35%" r="80%">
+            <stop offset="0%" stop-color="#16263d"/>
+            <stop offset="100%" stop-color="#0a1728"/>
+          </radialGradient>
+        </defs>
+        <circle cx="100" cy="100" r="86" fill="url(#moonDark)"/>
+        <path id="moonLit" fill="url(#moonFill)"/>
+        <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1"/>
+      </svg>
+    </div>
+    <div>
+      <div class="section-label">Live Phase</div>
+      <h2 class="moon-name" id="moonName">—</h2>
+      <p class="section-description" id="moonBlurb">Calculating the current lunar phase…</p>
+      <div class="moon-facts">
+        <div class="moon-fact"><span>Illuminated</span><strong id="moonIllum">—</strong></div>
+        <div class="moon-fact"><span>Moonrise</span><strong id="moonRise">—</strong></div>
+        <div class="moon-fact"><span>Moonset</span><strong id="moonSet">—</strong></div>
+        <div class="moon-fact"><span>Days into cycle</span><strong id="moonAge">—</strong></div>
+      </div>
+      <div class="field" style="margin-top:20px">
+        <label for="cityName">LOCATION FOR RISE / SET</label>
+        <input type="text" id="cityName" placeholder="e.g. Lavasa, Pune" autocomplete="off">
+        <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
+          <button class="btn btn-solid" id="findCity">SEARCH</button>
+          <button class="btn btn-outline" id="useHere" style="border-color:#cfdded;color:var(--blue)">📍 USE MY LOCATION</button>
+        </div>
+        <p class="note" id="locationStatus" style="margin-top:10px">No location selected — rise and set times need one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--pale)">
+  <div class="section-heading center">
+    <div class="section-label" data-reveal>Above Your Horizon</div>
+    <h2 class="section-title" data-reveal style="--d:.05s">What Can I See Tonight?</h2>
+    <p class="section-description" data-reveal style="--d:.1s">Pick a date, time and place to see which catalogue stars are actually up.</p>
+  </div>
+  <div class="panel">
+    <div class="panel-body">
+      <div class="grid-2" style="gap:20px">
+        <div class="field"><label for="skyDate">DATE</label><input type="date" id="skyDate"></div>
+        <div class="field"><label for="skyTime">TIME</label><input type="time" id="skyTime" value="21:00"></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px">
+        <button class="btn btn-solid" id="prevDay">← PREVIOUS DAY</button>
+        <button class="btn btn-solid" id="nextDay">NEXT DAY →</button>
+        <button class="btn btn-solid" id="discover" style="background:var(--navy)">✦ DISCOVER MY SKY</button>
+      </div>
+      <div id="dailyResults">
+        <div class="vis-card"><h4>Your report awaits</h4><p>Set a date, time and location, then press Discover.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><strong>EMPYREAN</strong> — THE UNIVERSE HOLDS MORE.<br>© 2026 EMPYREAN</footer>
+<div id="toastWrap"></div>
+<button id="toTop" aria-label="Back to top">↑</button>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine/astronomy.browser.min.js"></script>
+<script src="app.js"></script>
+<script src="sky-data.js"></script>
+<script>
+var SYNODIC = 29.530588853;
+var KNOWN_NEW = Date.UTC(2000, 0, 6, 18, 14);
+
+var PHASES = [
+  { max: 0.03, name: "New Moon", blurb: "The moon sits between Earth and the sun, so its lit side faces away. Dark skies — ideal for faint stars." },
+  { max: 0.22, name: "Waxing Crescent", blurb: "A thin sliver of light grows on the right each evening. Best seen just after sunset low in the west." },
+  { max: 0.28, name: "First Quarter", blurb: "Half the disc is lit. The moon is overhead at sunset and sets around midnight." },
+  { max: 0.47, name: "Waxing Gibbous", blurb: "More than half lit and brightening. Crater detail along the terminator is superb in binoculars." },
+  { max: 0.53, name: "Full Moon", blurb: "Fully illuminated and rising as the sun sets. Bright — great for the moon, poor for faint galaxies." },
+  { max: 0.72, name: "Waning Gibbous", blurb: "The lit side shrinks on the left. Rises late in the evening and stays up past midnight." },
+  { max: 0.78, name: "Last Quarter", blurb: "Half lit again, but on the left. Rises around midnight and is best in the early morning." },
+  { max: 0.97, name: "Waning Crescent", blurb: "A thinning sliver before dawn in the east. A quiet, beautiful phase for early risers." },
+  { max: 1.01, name: "New Moon", blurb: "Cycle complete. The moon returns to the sun's glare and the darkest skies return." }
+];
+
+function phaseFraction(date) {
+  var days = (date.getTime() - KNOWN_NEW) / 86400000;
+  return ((days % SYNODIC) + SYNODIC) % SYNODIC / SYNODIC;
+}
+
+function drawMoon(p) {
+  var r = 86, cx = 100, cy = 100;
+  var k = (1 - Math.cos(2 * Math.PI * p)) / 2;
+  var rx = r * Math.abs(Math.cos(2 * Math.PI * p));
+  var waxing = p < 0.5;
+  var d;
+
+  if (k < 0.005) d = "";
+  else if (k > 0.995) d = "M" + cx + " " + (cy - r) + " A" + r + " " + r + " 0 1 1 " + cx + " " + (cy + r) +
+    " A" + r + " " + r + " 0 1 1 " + cx + " " + (cy - r) + " Z";
+  else {
+    var sweepHalf = waxing ? 1 : 0;
+    var sweepTerm = waxing ? (p < 0.25 ? 0 : 1) : (p > 0.75 ? 1 : 0);
+    d = "M" + cx + " " + (cy - r) +
+        " A" + r + " " + r + " 0 0 " + sweepHalf + " " + cx + " " + (cy + r) +
+        " A" + rx.toFixed(2) + " " + r + " 0 0 " + sweepTerm + " " + cx + " " + (cy - r) + " Z";
+  }
+  document.getElementById("moonLit").setAttribute("d", d);
+  return k;
+}
+
+function renderMoon() {
+  var now = new Date();
+  var p = phaseFraction(now);
+  var k = drawMoon(p);
+  var entry = PHASES.filter(function (x) { return p < x.max; })[0] || PHASES[0];
+  document.getElementById("moonName").textContent = entry.name;
+  document.getElementById("moonBlurb").textContent = entry.blurb;
+  document.getElementById("moonIllum").textContent = Math.round(k * 100) + "%";
+  document.getElementById("moonAge").textContent = (p * SYNODIC).toFixed(1);
+  updateRiseSet(now);
+}
+renderMoon();
+setInterval(renderMoon, 600000);
+
+var lat = null, lon = null;
+var CITY = {
+  lavasa:[18.4088,73.5070], pune:[18.5204,73.8567], mumbai:[19.0760,72.8777],
+  delhi:[28.6139,77.2090], bengaluru:[12.9716,77.5946], bangalore:[12.9716,77.5946],
+  hyderabad:[17.3850,78.4867], chennai:[13.0827,80.2707], kolkata:[22.5726,88.3639],
+  goa:[15.2993,74.1240], london:[51.5074,-0.1278], "new york":[40.7128,-74.0060],
+  tokyo:[35.6762,139.6503], sydney:[-33.8688,151.2093], dubai:[25.2048,55.2708]
+};
+
+function setLoc(a, b, label) {
+  lat = a; lon = b;
+  var s = document.getElementById("locationStatus");
+  s.textContent = "✓ " + label + " — " + a.toFixed(3) + "°, " + b.toFixed(3) + "°";
+  s.style.color = "#237b4b";
+  renderMoon();
+}
+
+document.getElementById("findCity").addEventListener("click", async function () {
+  var raw = document.getElementById("cityName").value.trim();
+  if (!raw) { toast("Type a city first."); return; }
+  var key = raw.toLowerCase();
+  if (CITY[key]) { setLoc(CITY[key][0], CITY[key][1], raw); return; }
+  try {
+    var res = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" + encodeURIComponent(raw));
+    var data = await res.json();
+    if (data && data.length) setLoc(parseFloat(data[0].lat), parseFloat(data[0].lon), data[0].display_name.split(",")[0]);
+    else toast("No match found. Try a larger nearby city.");
+  } catch (e) { toast("Search unavailable — use your location instead."); }
+});
+
+document.getElementById("useHere").addEventListener("click", function () {
+  if (!navigator.geolocation) { toast("Geolocation unavailable."); return; }
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    setLoc(pos.coords.latitude, pos.coords.longitude, "your location");
+  }, function () { toast("Allow location access or search a city."); });
+});
+
+function fmt(t) {
+  return t ? t.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—";
+}
+
+function updateRiseSet(now) {
+  if (lat === null || typeof Astronomy === "undefined") {
+    document.getElementById("moonRise").textContent = "—";
+    document.getElementById("moonSet").textContent = "—";
+    return;
+  }
+  try {
+    var obs = new Astronomy.Observer(lat, lon, 0);
+    var start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+    var rise = Astronomy.SearchRiseSet(Astronomy.Body.Moon, obs, 1, start, 1);
+    var set = Astronomy.SearchRiseSet(Astronomy.Body.Moon, obs, -1, start, 1);
+    document.getElementById("moonRise").textContent = fmt(rise && rise.date);
+    document.getElementById("moonSet").textContent = fmt(set && set.date);
+  } catch (e) {
+    document.getElementById("moonRise").textContent = "—";
+    document.getElementById("moonSet").textContent = "—";
+  }
+}
+
+var dateField = document.getElementById("skyDate");
+var n = new Date();
+dateField.value = [n.getFullYear(), String(n.getMonth() + 1).padStart(2, "0"), String(n.getDate()).padStart(2, "0")].join("-");
+
+document.getElementById("prevDay").addEventListener("click", function () { shiftDay(-1); });
+document.getElementById("nextDay").addEventListener("click", function () { shiftDay(1); });
+
+function shiftDay(delta) {
+  if (!dateField.value) return;
+  var d = new Date(dateField.value + "T12:00:00");
+  d.setDate(d.getDate() + delta);
+  dateField.value = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
+
+document.getElementById("discover").addEventListener("click", function () {
+  if (lat === null) { toast("Choose a location first."); return; }
+  if (typeof Astronomy === "undefined") { toast("Astronomy library unavailable."); return; }
+  var dv = dateField.value, tv = document.getElementById("skyTime").value;
+  if (!dv || !tv) { toast("Pick a date and time."); return; }
+
+  var parts = dv.split("-").map(Number);
+  var hm = tv.split(":").map(Number);
+  var when = new Date(parts[0], parts[1] - 1, parts[2], hm[0], hm[1], 0);
+  var obs = new Astronomy.Observer(lat, lon, 0);
+  var dirs = ["North","North-East","East","South-East","South","South-West","West","North-West"];
+  var up = [];
+
+  SKY_OBJECTS.forEach(function (s) {
+    var h = Astronomy.Horizon(when, obs, s.ra, s.dec);
+    if (h.altitude > 10) {
+      up.push({ name: s.name, con: s.constellation, desc: s.description,
+        alt: h.altitude, az: h.azimuth, dir: dirs[Math.round(h.azimuth / 45) % 8] });
+    }
+  });
+  up.sort(function (a, b) { return b.alt - a.alt; });
+
+  var out = document.getElementById("dailyResults");
+  if (!up.length) {
+    out.innerHTML = '<div class="vis-card"><h4>Nothing clears 10°</h4><p>Try a different time or date — most catalogue stars are below your horizon right now.</p></div>';
+    return;
+  }
+  var html = '<p class="note" style="margin-bottom:14px">' + up.length +
+    " stars above 10° at " + when.toLocaleString() + '</p><div class="vis-grid">';
+  up.forEach(function (s) {
+    var good = s.alt >= 30;
+    html += '<div class="vis-card"><h4>✦ ' + s.name + "</h4><p>" + s.con + " · look " + s.dir +
+      " · altitude " + s.alt.toFixed(1) + "°<br>" + s.desc + '</p><span class="vis-badge' +
+      (good ? "" : " low") + '">' + (good ? "GOOD POSITION" : "LOW IN THE SKY") + "</span></div>";
+  });
+  out.innerHTML = html + "</div>";
+});
+</script>
+</body>
+</html>

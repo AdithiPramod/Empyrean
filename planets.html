@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planets | EMPYREAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="siteHeader">
+  <div class="scroll-progress"><span id="progressBar"></span></div>
+  <div class="header-top">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#145da0"/><stop offset="1" stop-color="#071b3b"/></linearGradient></defs>
+        <circle cx="32" cy="32" r="27" fill="url(#mg)"/>
+        <circle cx="32" cy="32" r="27" fill="none" stroke="#7dc4ff" stroke-width="1.2" opacity=".45"/>
+        <ellipse cx="32" cy="32" rx="30" ry="11" fill="none" stroke="#7dc4ff" stroke-width="1.6" opacity=".65" transform="rotate(-26 32 32)"/>
+        <path d="M32 13 L34.4 27.2 L46 32 L34.4 36.8 L32 51 L29.6 36.8 L18 32 L29.6 27.2 Z" fill="#fff"/>
+        <circle cx="32" cy="32" r="2.1" fill="#bd9c54"/><circle cx="55.5" cy="20.5" r="2.4" fill="#bd9c54"/>
+      </svg>
+      <span class="brand-text"><span class="brand-name">EMPYREAN</span><span class="brand-tag">The Universe Holds More</span></span>
+    </a>
+    <div class="header-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false"><span class="tt-icon">☾</span><span class="tt-label">DARK</span></button>
+      <div class="logo-pill"><img src="SSA.jpeg" alt="SSA"><span class="pill-div"></span><img src="CUL.png" alt="CHRIST University"></div>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navbar">☰ MENU</button>
+    </div>
+  </div>
+  <nav id="navbar">
+    <a href="index.html">HOME</a><a href="sky.html">SKY MAP</a><a href="ar.html">AR SKY</a>
+    <a href="tonight.html">TONIGHT</a><a href="planets.html" class="active">PLANETS</a><a href="guide.html">GUIDE</a>
+    <a href="events.html">EVENTS</a><a href="quiz.html">QUIZ</a><a href="collection.html">COLLECTION</a><a href="contact.html">CONTACT</a>
+  </nav>
+</header>
+
+<div class="page-head">
+  <div class="section-label">Our Solar System</div>
+  <h1>Meet the Planets</h1>
+  <p>Eight worlds, each with its own identity. Save any of them to your collection and jump straight back here later.</p>
+</div>
+
+<section>
+  <div class="grid-4" id="planetGrid"></div>
+</section>
+
+<footer><strong>EMPYREAN</strong> — THE UNIVERSE HOLDS MORE.<br>© 2026 EMPYREAN</footer>
+<div id="toastWrap"></div>
+<button id="toTop" aria-label="Back to top">↑</button>
+<script src="app.js"></script>
+<script src="sky-data.js"></script>
+<script>
+var grid = document.getElementById("planetGrid");
+PLANETS.forEach(function (p, i) {
+  var card = document.createElement("div");
+  card.className = "card planet-card";
+  card.id = "planet-" + p.name.toLowerCase();
+  card.setAttribute("data-reveal", "up");
+  card.style.setProperty("--d", (i % 4) * 0.06 + "s");
+  card.innerHTML =
+    '<img class="planet-img" src="' + p.image + '" alt="' + p.name + '" loading="lazy">' +
+    "<h3>" + p.name + "</h3><p>" + p.description + "</p>" +
+    '<p style="margin-top:14px"><button class="btn btn-solid" style="padding:10px 16px;font-size:10.5px">☆ SAVE</button></p>';
+  card.querySelector("button").addEventListener("click", function () {
+    if (Fav.add({ name: p.name, type: "planet" })) this.textContent = "✓ SAVED";
+  });
+  grid.appendChild(card);
+});
+
+var io = new IntersectionObserver(function (e) {
+  e.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } });
+}, { threshold: 0.1 });
+grid.querySelectorAll("[data-reveal]").forEach(function (el) { io.observe(el); });
+
+if (location.hash) {
+  var el = document.querySelector(location.hash);
+  if (el) {
+    setTimeout(function () {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("flash");
+    }, 250);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Collection | EMPYREAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="siteHeader">
+  <div class="scroll-progress"><span id="progressBar"></span></div>
+  <div class="header-top">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#145da0"/><stop offset="1" stop-color="#071b3b"/></linearGradient></defs>
+        <circle cx="32" cy="32" r="27" fill="url(#mg)"/>
+        <circle cx="32" cy="32" r="27" fill="none" stroke="#7dc4ff" stroke-width="1.2" opacity=".45"/>
+        <ellipse cx="32" cy="32" rx="30" ry="11" fill="none" stroke="#7dc4ff" stroke-width="1.6" opacity=".65" transform="rotate(-26 32 32)"/>
+        <path d="M32 13 L34.4 27.2 L46 32 L34.4 36.8 L32 51 L29.6 36.8 L18 32 L29.6 27.2 Z" fill="#fff"/>
+        <circle cx="32" cy="32" r="2.1" fill="#bd9c54"/><circle cx="55.5" cy="20.5" r="2.4" fill="#bd9c54"/>
+      </svg>
+      <span class="brand-text"><span class="brand-name">EMPYREAN</span><span class="brand-tag">The Universe Holds More</span></span>
+    </a>
+    <div class="header-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false"><span class="tt-icon">☾</span><span class="tt-label">DARK</span></button>
+      <div class="logo-pill"><img src="SSA.jpeg" alt="SSA"><span class="pill-div"></span><img src="CUL.png" alt="CHRIST University"></div>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navbar">☰ MENU</button>
+    </div>
+  </div>
+  <nav id="navbar">
+    <a href="index.html">HOME</a><a href="sky.html">SKY MAP</a><a href="ar.html">AR SKY</a>
+    <a href="tonight.html">TONIGHT</a><a href="planets.html">PLANETS</a><a href="guide.html">GUIDE</a>
+    <a href="events.html">EVENTS</a><a href="quiz.html">QUIZ</a><a href="collection.html" class="active">COLLECTION</a><a href="contact.html">CONTACT</a>
+  </nav>
+</header>
+
+<div class="page-head">
+  <div class="section-label">Your Personal Collection</div>
+  <h1>My Cosmic Collection</h1>
+  <p>Everything you have saved. Tap an item to jump straight to its page and explanation.</p>
+</div>
+
+<section>
+  <div class="fav-list" id="favList"></div>
+  <p class="note" style="margin-top:22px">Saved items live in this browser only. Clearing site data removes them.</p>
+</section>
+
+<footer><strong>EMPYREAN</strong> — THE UNIVERSE HOLDS MORE.<br>© 2026 EMPYREAN</footer>
+<div id="toastWrap"></div>
+<button id="toTop" aria-label="Back to top">↑</button>
+<script src="app.js"></script>
+<script>
+function draw() {
+  var list = document.getElementById("favList");
+  var items = Fav.all();
+  if (!items.length) {
+    list.innerHTML = '<p class="note">Your collection is empty. <a href="sky.html" style="color:var(--bright)">Explore the sky map</a> or <a href="planets.html" style="color:var(--bright)">meet the planets</a> and save something.</p>';
+    return;
+  }
+  list.innerHTML = "";
+  items.forEach(function (item) {
+    var wrap = document.createElement("div");
+    wrap.className = "fav-item";
+
+    var link = document.createElement("a");
+    link.href = Fav.link(item);
+    link.innerHTML = "✦ " + item.name + ' <span class="type">' +
+      (item.type === "planet" ? "planet" : item.constellation || "star") + " →</span>";
+    wrap.appendChild(link);
+
+    var del = document.createElement("button");
+    del.textContent = "×";
+    del.setAttribute("aria-label", "Remove " + item.name);
+    del.addEventListener("click", function (e) {
+      e.preventDefault();
+      Fav.remove(item.name);
+      draw();
+    });
+    wrap.appendChild(del);
+    list.appendChild(wrap);
+  });
+}
+draw();
+</script>
+</body>
+</html>

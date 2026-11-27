@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>AR Sky | EMPYREAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  #arStage{position:fixed;inset:0;background:#020a18;overflow:hidden;z-index:1}
+  #cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:brightness(.65)}
+  #arCanvas{position:absolute;inset:0;width:100%;height:100%}
+  #arOverlay{position:absolute;inset:0;display:grid;place-items:center;z-index:3;text-align:center;padding:24px}
+  #arOverlay .card{max-width:420px}
+  #arHud{position:fixed;left:0;right:0;top:0;z-index:4;padding:14px 18px;display:flex;justify-content:space-between;
+    align-items:center;color:#cfe4fa;font-size:11px;letter-spacing:1.4px;background:linear-gradient(rgba(2,10,24,.85),transparent)}
+  #arHud a{color:#fff;font-weight:700}
+  #arHud .pill{padding:7px 12px;border-radius:20px;border:1px solid rgba(125,196,255,.4);background:rgba(7,27,59,.6)}
+  #arFoot{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:12px 18px;color:#8fa8c4;font-size:11px;text-align:center;
+    background:linear-gradient(transparent,rgba(2,10,24,.9))}
+</style>
+</head>
+<body>
+<div id="arStage">
+  <video id="cam" playsinline muted autoplay></video>
+  <canvas id="arCanvas"></canvas>
+</div>
+
+<div id="arHud">
+  <a href="index.html">← BACK</a>
+  <span class="pill" id="hudHeading">HEADING —</span>
+</div>
+
+<div id="arOverlay">
+  <div class="card">
+    <h3>Point at the sky</h3>
+    <p>Hold your phone up and turn slowly. Stars, planets and constellations are drawn where they actually are. Needs camera and motion access.</p>
+    <p style="margin-top:16px"><button class="btn btn-solid" id="start">START AR SKY</button></p>
+    <p class="note" style="margin-top:12px">No gyroscope? Drag the screen to look around instead.</p>
+  </div>
+</div>
+
+<div id="arFoot">Bearings are approximate. Calibrate by waving your phone in a figure-8.</div>
+
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine/astronomy.browser.min.js"></script>
+<script src="sky-data.js"></script>
+<script>
+var W, H, canvas = document.getElementById("arCanvas");
+var ctx = canvas.getContext("2d");
+var heading = 0, pitch = 25, fov = 62;
+var lat = null, lon = null, live = false;
+var objects = [], lastBuild = 0, dragging = false, dragX = 0, dragY = 0, dragHeading = 0, dragPitch = 0;
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+function onOrient(e) {
+  if (!live) return;
+  var h = null;
+  if (typeof e.webkitCompassHeading === "number") h = e.webkitCompassHeading;
+  else if (typeof e.alpha === "number") h = 360 - e.alpha;
+  if (h !== null) heading = h;
+  if (typeof e.beta === "number") pitch = Math.max(-10, Math.min(88, 90 - Math.abs(e.beta)));
+  document.getElementById("hudHeading").textContent = "HEADING " + Math.round(heading) + "°";
+}
+
+canvas.addEventListener("pointerdown", function (e) {
+  dragging = true; dragX = e.clientX; dragY = e.clientY;
+  dragHeading = heading; dragPitch = pitch;
+});
+window.addEventListener("pointermove", function (e) {
+  if (!dragging) return;
+  heading = (dragHeading - (e.clientX - dragX) * 0.25 + 360) % 360;
+  pitch = Math.max(-10, Math.min(88, dragPitch + (e.clientY - dragY) * 0.2));
+  document.getElementById("hudHeading").textContent = "HEADING " + Math.round(heading) + "°";
+});
+window.addEventListener("pointerup", function () { dragging = false; });
+
+var BODY_MAP = {
+  Sun: Astronomy.Body.Sun, Moon: Astronomy.Body.Moon,
+  Mercury: Astronomy.Body.Mercury, Venus: Astronomy.Body.Venus, Mars: Astronomy.Body.Mars,
+  Jupiter: Astronomy.Body.Jupiter, Saturn: Astronomy.Body.Saturn
+};
+
+function buildObjects() {
+  if (lat === null || typeof Astronomy === "undefined") return;
+  var now = new Date();
+  var obs = new Astronomy.Observer(lat, lon, 0);
+  var out = [];
+
+  SKY_OBJECTS.forEach(function (s) {
+    out.push({ name: s.name, ra: s.ra, dec: s.dec, kind: "star" });
+  });
+
+  Object.keys(BODY_MAP).forEach(function (name) {
+    try {
+      var eq = Astronomy.Equator(BODY_MAP[name], now, obs, true, true);
+      out.push({ name: name, ra: eq.ra, dec: eq.dec,
+        kind: (name === "Sun" || name === "Moon") ? "major" : "planet" });
+    } catch (e) {}
+  });
+
+  objects = out;
+  lastBuild = now.getTime();
+}
+
+function render() {
+  requestAnimationFrame(render);
+  if (!live || lat === null) return;
+  ctx.clearRect(0, 0, W, H);
+
+  var pxPerDeg = H / fov;
+  var obs = new Astronomy.Observer(lat, lon, 0);
+  var now = new Date();
+
+  if (now.getTime() - lastBuild > 4000) buildObjects();
+
+  var horizonY = H / 2 + pitch * pxPerDeg;
+  if (horizonY > 0 && horizonY < H) {
+    ctx.strokeStyle = "rgba(125,196,255,.35)";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, horizonY); ctx.lineTo(W, horizonY); ctx.stroke();
+  }
+  var cardinals = [["N",0],["E",90],["S",180],["W",270]];
+  ctx.font = "600 13px DM Sans, sans-serif";
+  ctx.textAlign = "center";
+  cardinals.forEach(function (c) {
+    var d = ((c[1] - heading + 540) % 360) - 180;
+    if (Math.abs(d) > fov / 2) return;
+    ctx.fillStyle = "rgba(125,196,255,.7)";
+    ctx.fillText(c[0], W / 2 + d * pxPerDeg, horizonY - 8);
+  });
+
+  objects.forEach(function (o) {
+    var hz;
+    try { hz = Astronomy.Horizon(now, obs, o.ra, o.dec); } catch (e) { return; }
+    if (hz.altitude < -2) return;
+    var dAz = ((hz.azimuth - heading + 540) % 360) - 180;
+    if (Math.abs(dAz) > fov / 2 + 6) return;
+    var x = W / 2 + dAz * pxPerDeg;
+    var y = H / 2 - (hz.altitude - pitch) * pxPerDeg;
+    if (y < -40 || y > H + 40) return;
+
+    var r = o.kind === "major" ? 7 : o.kind === "planet" ? 5 : 2.6;
+    var colour = (o.kind === "planet" || o.kind === "major") ? "#ffd98a" : "#ffffff";
+
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, 6.2832);
+    ctx.fillStyle = colour;
+    ctx.shadowColor = colour;
+    ctx.shadowBlur = 12;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    ctx.font = "600 12px DM Sans, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillStyle = "rgba(233,244,255,.92)";
+    ctx.fillText(o.name, x + r + 6, y + 4);
+  });
+}
+requestAnimationFrame(render);
+
+document.getElementById("start").addEventListener("click", async function () {
+  document.getElementById("arOverlay").style.display = "none";
+
+  try {
+    var stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+    document.getElementById("cam").srcObject = stream;
+  } catch (e) { toast("Camera unavailable — sky overlay still works."); }
+
+  function go() { buildObjects(); live = true; }
+
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function (p) {
+      lat = p.coords.latitude; lon = p.coords.longitude; go();
+    }, function () {
+      lat = 18.5204; lon = 73.8567; go();
+      toast("No location — using Pune as a default.");
+    });
+  } else {
+    lat = 18.5204; lon = 73.8567; go();
+  }
+
+  try {
+    if (typeof DeviceOrientationEvent !== "undefined" &&
+        typeof DeviceOrientationEvent.requestPermission === "function") {
+      var perm = await DeviceOrientationEvent.requestPermission();
+      if (perm === "granted") window.addEventListener("deviceorientation", onOrient, true);
+    } else {
+      window.addEventListener("deviceorientation", onOrient, true);
+    }
+  } catch (e) { toast("Motion sensors blocked — drag to look around."); }
+});
+</script>
+</body>
+</html>

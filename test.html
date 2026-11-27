@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMPYREAN | The Universe Holds More</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="siteHeader">
+  <div class="scroll-progress"><span id="progressBar"></span></div>
+  <div class="header-top">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#145da0"/><stop offset="1" stop-color="#071b3b"/></linearGradient></defs>
+        <circle cx="32" cy="32" r="27" fill="url(#mg)"/>
+        <circle cx="32" cy="32" r="27" fill="none" stroke="#7dc4ff" stroke-width="1.2" opacity=".45"/>
+        <ellipse cx="32" cy="32" rx="30" ry="11" fill="none" stroke="#7dc4ff" stroke-width="1.6" opacity=".65" transform="rotate(-26 32 32)"/>
+        <path d="M32 13 L34.4 27.2 L46 32 L34.4 36.8 L32 51 L29.6 36.8 L18 32 L29.6 27.2 Z" fill="#fff"/>
+        <circle cx="32" cy="32" r="2.1" fill="#bd9c54"/><circle cx="55.5" cy="20.5" r="2.4" fill="#bd9c54"/>
+      </svg>
+      <span class="brand-text"><span class="brand-name">EMPYREAN</span><span class="brand-tag">The Universe Holds More</span></span>
+    </a>
+    <div class="header-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false"><span class="tt-icon">☾</span><span class="tt-label">DARK</span></button>
+      <div class="logo-pill"><img src="SSA.jpeg" alt="SSA"><span class="pill-div"></span><img src="CUL.png" alt="CHRIST University"></div>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navbar">☰ MENU</button>
+    </div>
+  </div>
+  <nav id="navbar">
+    <a href="index.html" class="active">HOME</a><a href="sky.html">SKY MAP</a><a href="ar.html">AR SKY</a>
+    <a href="tonight.html">TONIGHT</a><a href="planets.html">PLANETS</a><a href="guide.html">GUIDE</a>
+    <a href="events.html">EVENTS</a><a href="quiz.html">QUIZ</a><a href="collection.html">COLLECTION</a><a href="contact.html">CONTACT</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <canvas id="starCanvas"></canvas>
+  <div class="hero-content">
+    <div class="eyebrow">A Journey Beyond the Ordinary</div>
+    <h1 aria-label="EMPYREAN"><span>E</span><span>M</span><span>P</span><span>Y</span><span>R</span><span>E</span><span>A</span><span>N</span></h1>
+    <h2>The Universe Holds More.</h2>
+    <p>Look beyond the horizon and discover the wonders of the cosmos. Point your phone at the sky, trace the constellations and find out exactly what is above you tonight.</p>
+    <div class="hero-buttons">
+      <a href="ar.html" class="btn btn-primary">POINT AT THE SKY ↗</a>
+      <a href="tonight.html" class="btn btn-outline">WHAT'S UP TONIGHT</a>
+    </div>
+  </div>
+  <div class="hero-decoration">✧</div>
+  <div class="hero-rule"></div>
+</section>
+
+<section>
+  <div class="section-heading center">
+    <div class="section-label" data-reveal>Explore</div>
+    <h2 class="section-title" data-reveal style="--d:.05s">Where Do You Want to Go?</h2>
+    <p class="section-description" data-reveal style="--d:.1s">Six ways into the night sky, from a live sky overlay to a full moon almanac.</p>
+  </div>
+  <div class="grid-3">
+    <a class="card" href="ar.html" data-reveal="up">
+      <div class="card-icon">◎</div><h3>AR Sky</h3>
+      <p>Hold your phone up and the stars, planets and constellations line up with the real sky above you.</p>
+    </a>
+    <a class="card" href="tonight.html" data-reveal="up">
+      <div class="card-icon">☾</div><h3>Tonight's Moon</h3>
+      <p>A live moon phase, illumination and rise/set times for wherever you are.</p>
+    </a>
+    <a class="card" href="sky.html" data-reveal="up">
+      <div class="card-icon">✦</div><h3>Sky Map</h3>
+      <p>Redraw the map into five real constellations and tap any star to learn its story.</p>
+    </a>
+    <a class="card" href="planets.html" data-reveal="up">
+      <div class="card-icon">◉</div><h3>Planets</h3>
+      <p>Eight worlds, one solar system. Meet each planet and save your favourites.</p>
+    </a>
+    <a class="card" href="guide.html" data-reveal="up">
+      <div class="card-icon">✧</div><h3>Stargazing Guide</h3>
+      <p>Tell us where you are and how much experience you have. Get a tailored plan.</p>
+    </a>
+    <a class="card" href="quiz.html" data-reveal="up">
+      <div class="card-icon">◇</div><h3>Space Quiz</h3>
+      <p>Five questions, real astronomy facts, one score. Test what you actually know.</p>
+    </a>
+  </div>
+</section>
+
+<section>
+  <div class="grid-2">
+    <div>
+      <div class="section-label" data-reveal>About</div>
+      <h2 class="section-title" data-reveal style="--d:.05s">A Universe Waiting to Be Explored</h2>
+      <p class="section-description" data-reveal style="--d:.1s">EMPYREAN is an interactive astronomy platform built to make stargazing accessible. It turns complex concepts into something you can click, drag and point at.</p>
+      <p style="margin-top:22px" data-reveal style="--d:.15s"><a href="contact.html" class="btn btn-solid">GET IN TOUCH</a></p>
+    </div>
+    <div class="card" data-reveal="right">
+      <h3>What you can do here</h3>
+      <p>Identify stars and constellations · Follow the moon through its phases · Learn what is above your horizon tonight · Save a personal collection · Overlay the sky on your camera · Test yourself with a quiz.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>EMPYREAN</strong> — THE UNIVERSE HOLDS MORE.<br>
+  Created by Aaron Benoy, Adithi Pramod | CHRIST University, Pune – Lavasa Campus<br>
+  © 2026 EMPYREAN
+</footer>
+<div id="toastWrap"></div>
+<button id="toTop" aria-label="Back to top">↑</button>
+<script src="app.js"></script>
+</body>
+</html>
